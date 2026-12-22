@@ -8,41 +8,59 @@ export default function Home() {
 
   return (
     <Site>
-      {/* A. Hero Section */}
-      <section className="hero-section">
-        <div className="container hero-grid reveal">
-          <div className="hero-copy">
+      {/* A. Full-Bleed Editorial Hero Section (Stitch Homepage Parity) */}
+      <section className="hero-banner">
+        <div className="hero-banner-media" aria-hidden="true">
+          <img
+            src="/images/hero-margaa.jpg"
+            alt=""
+            className="hero-banner-img"
+          />
+          <div className="hero-banner-scrim" />
+        </div>
+
+        <div className="container hero-banner-inner reveal">
+          <div className="hero-banner-copy">
             <div className="eyebrow">
               <span className="eyebrow-rule" aria-hidden="true" />
               <span className="label-sm">MARGAA SHOW</span>
             </div>
-            <h1 className="display-xl">
-              Seenaa, Yaada fi Imala Jireenyaa
+
+            <h1 className="hero-banner-title">
+              Seenaa, Yaada fi<br />Imala Jireenyaa
             </h1>
-            <p className="body-lg">
-              Sagantaa marii fi gaaffii fi deebii Afaan Oromootiin seenaa namaa, muuxannoo, aadaa, hawaasummaa fi dhimmoota yeroo qulqullinaan dhiyeessu.
+
+            <p className="hero-banner-desc">
+              Sagantaa marii fi gaaffii fi deebii Afaan Oromootiin seenaa namaa,
+              muuxannoo, aadaa, hawaasummaa fi dhimmoota yeroo qulqullinaan dhiyeessu.
             </p>
-            <div className="hero-actions">
-              <Link href="/episodes" className="btn-primary">
+
+            <div className="hero-banner-actions">
+              <Link href="/episodes" className="btn-primary hero-btn-play">
+                <span className="material-symbols-outlined ms-fill" style={{ fontSize: 18 }} aria-hidden="true">
+                  play_arrow
+                </span>
                 <span>Sagantaa Ilaali</span>
               </Link>
-              <Link href="/about" className="btn-secondary">
+
+              <Link href="/about" className="btn-secondary hero-btn-outline">
                 <span>Waa&apos;ee Keenya</span>
               </Link>
-            </div>
-          </div>
 
-          <div className="hero-media-col">
-            <figure className="hero-frame">
-              <div className="hero-image-wrap">
-                <img src="/images/studio-set.png" alt="Margaa Show studio broadcast set in Finfinnee" />
-                <div className="hero-scrim" aria-hidden="true" />
-              </div>
-              <figcaption className="hero-caption">
-                <span className="mono-sm" style={{ color: 'var(--primary)' }}>MARGAA SHOW</span>
-                <span className="mono-sm" style={{ color: 'var(--muted)' }}>STUDIO BROADCAST · FINFINNEE</span>
-              </figcaption>
-            </figure>
+              <a
+                href="https://www.youtube.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-yt-link"
+              >
+                <span className="hero-yt-ring" aria-hidden="true">
+                  <span className="material-symbols-outlined ms-fill" style={{ fontSize: 18 }}>
+                    play_arrow
+                  </span>
+                </span>
+                <span className="hero-yt-label">YOUTUBE • PLAY</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
