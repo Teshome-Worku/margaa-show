@@ -12,7 +12,7 @@ export default function Home() {
       <section className="hero-banner">
         <div className="hero-banner-media" aria-hidden="true">
           <img
-            src="/images/hero-margaa.jpg"
+            src="/images/hero-margaa-full.jpg"
             alt=""
             className="hero-banner-img"
           />
