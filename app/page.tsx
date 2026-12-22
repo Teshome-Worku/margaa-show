@@ -1,22 +1,259 @@
-﻿import Site from '../components/site';
+﻿import Link from 'next/link';
+import Site from '../components/site';
 import { episodes } from '../lib/episodes';
-export default function Home() {
-    return <Site>
-        <section className="hero">
-            <div><small>MARGAA SHOW</small>
-                <h1>Seenaa, Yaada fi<br />Imala Jireenyaa</h1>
-                <p>Sagantaa marii fi gaaffii fi deebii Afaan Oromootiin seenaa namaa, muuxannoo, aadaa, hawaasummaa fi dhimmoota yeroo qulqullinaan dhiyeessu.</p>
-                <a className="btn" href="/episodes">Sagantaa Ilaali</a>ã€€<a href="/about">Waa'ee Keenya</a></div>
-            <div className="hero-image">MARGAA SHOW<br />STUDIO BROADCAST</div>
-        </section><section className="section"><small>SAGANTAA FILATAMAA Â· FEATURED EPISODE</small><div className="feature"><div className="video">â–¶</div><div><small>STUDIO BROADCAST Â· AFAAN OROMOO</small><h2>Marii Addaa Istuudiyoo Margaa Show</h2><p>Marii bal'aa seenaa jireenyaa, aadaa, muuxannoo fi dhimmoota hawaasaa irratti keessummoota waliin taasifame.</p>
-            <a href="/episodes/studio-special">â–¶ Watch on YouTube</a></div></div></section><section className="section"><small>SAGANTAawwan HAARAA</small><h2>Latest Episodes</h2><div className="grid">{episodes.slice(0, 4).map(e => <a className="card" href={'/episodes/' + e.slug} key={e.slug}><div className="thumb">â–¶ <i>{e.time}</i></div><small>{e.kind}</small><h3>{e.title}</h3>Watch Episode â†’</a>)}</div></section><section className="band"><small>SAGANTAA ADDAA Â· SERIES</small><h2>Imala Gootaa</h2>
-            <p>Sagantaa seenaa goototaa, hayyootaa fi namoota dhiibbaa gaarii hawaasa keessatti uumanii dhaloota har'aa fi boruuf galmee seenaa ta'u qopheessu.</p>
-            <a className="btn" href="/imala-gootaa">Sagantaawwan Ilaali</a>
-        </section><section className="section"><small>QOPHEESSAA FI DHIYEESSAA</small>
-            <h2>Margaa Angaasuu</h2>
-            <p>Gaazexeessaa, uumaa qabiyyee dijitaalaa fi qopheessaa sagantaa Margaa Show.</p>
-            <a href="/about">Waa'ee Margaa Angaasuu Dabalata Dubbisi â†’</a>
-        </section>
-    </Site>
-}
 
+export default function Home() {
+  const featured = episodes[0]; // Marii Addaa Istuudiyoo Margaa Show
+  const latest = episodes.slice(1, 5); // Dr. Dhaabasaa, Enj. Esaayyaas, Obsee Hawaas, Maatii Haaji Adam
+
+  return (
+    <Site>
+      {/* A. Hero Section */}
+      <section className="hero-section">
+        <div className="container hero-grid reveal">
+          <div className="hero-copy">
+            <div className="eyebrow">
+              <span className="eyebrow-rule" aria-hidden="true" />
+              <span className="label-sm">MARGAA SHOW</span>
+            </div>
+            <h1 className="display-xl">
+              Seenaa, Yaada fi Imala Jireenyaa
+            </h1>
+            <p className="body-lg">
+              Sagantaa marii fi gaaffii fi deebii Afaan Oromootiin seenaa namaa, muuxannoo, aadaa, hawaasummaa fi dhimmoota yeroo qulqullinaan dhiyeessu.
+            </p>
+            <div className="hero-actions">
+              <Link href="/episodes" className="btn-primary">
+                <span>Sagantaa Ilaali</span>
+              </Link>
+              <Link href="/about" className="btn-secondary">
+                <span>Waa&apos;ee Keenya</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="hero-media-col">
+            <figure className="hero-frame">
+              <div className="hero-image-wrap">
+                <img src="/images/studio-set.png" alt="Margaa Show studio broadcast set in Finfinnee" />
+                <div className="hero-scrim" aria-hidden="true" />
+              </div>
+              <figcaption className="hero-caption">
+                <span className="mono-sm" style={{ color: 'var(--primary)' }}>MARGAA SHOW</span>
+                <span className="mono-sm" style={{ color: 'var(--muted)' }}>STUDIO BROADCAST · FINFINNEE</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* B. Featured Episode */}
+      <section className="section-block section-block-low">
+        <div className="container">
+          <div className="eyebrow" style={{ marginBottom: 24 }}>
+            <span className="eyebrow-rule" aria-hidden="true" />
+            <span className="label-sm">SAGANTAA FILATAMAA · FEATURED EPISODE</span>
+          </div>
+
+          <div className="featured-grid">
+            <div className="featured-media-col">
+              <Link href={`/episodes/${featured.slug}`} className="media-player-card" aria-label={`Watch ${featured.title}`}>
+                <img src={featured.image} alt={featured.alt} />
+                <div className="media-overlay">
+                  <span className="play-medallion" aria-hidden="true">
+                    <span className="material-symbols-outlined ms-fill" style={{ fontSize: 30 }}>
+                      play_arrow
+                    </span>
+                  </span>
+                </div>
+                <span className="duration-badge mono-sm">{featured.time}</span>
+              </Link>
+            </div>
+
+            <div className="featured-copy-col">
+              <span className="label-sm">STUDIO BROADCAST · AFAAN OROMOO</span>
+              <h2 className="headline-lg">{featured.title}</h2>
+              <p className="body-md">{featured.description}</p>
+              <div style={{ paddingTop: 8 }}>
+                <Link href={`/episodes/${featured.slug}`} className="btn-primary">
+                  <span className="material-symbols-outlined ms-fill" style={{ fontSize: 18 }} aria-hidden="true">
+                    play_circle
+                  </span>
+                  <span>Watch on YouTube</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* C. Latest Episodes */}
+      <section className="section-block">
+        <div className="container">
+          <div className="section-heading-row">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <span className="label-sm">SAGANTAAWWAN HAARAA</span>
+              <h2 className="headline-lg">Latest Episodes</h2>
+            </div>
+            <Link href="/episodes" className="text-link-gold">
+              <span>Sagantaalee Hunda Ilaali</span>
+              <span className="material-symbols-outlined" style={{ fontSize: 18 }} aria-hidden="true">
+                arrow_forward
+              </span>
+            </Link>
+          </div>
+
+          <div className="episodes-grid episodes-grid-2">
+            {latest.map((ep) => (
+              <article key={ep.slug} className="episode-card">
+                <Link href={`/episodes/${ep.slug}`} style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+                  <div className={`episode-thumb ${ep.aspect === 'video' ? 'aspect-video' : 'aspect-4-3'}`}>
+                    <img src={ep.image} alt={ep.alt} />
+                    <span className="duration-badge mono-sm">{ep.time}</span>
+                  </div>
+                  <div className="episode-body">
+                    <span className="label-sm">{ep.kind}</span>
+                    <h3 className="title-lg episode-title-link">{ep.title}</h3>
+                    <span className="episode-meta-footer">
+                      <span>Watch Episode</span>
+                      <span className="material-symbols-outlined" style={{ fontSize: 16 }} aria-hidden="true">
+                        arrow_forward
+                      </span>
+                    </span>
+                  </div>
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* D. Imala Gootaa Deep Navy Band */}
+      <section className="navy-band">
+        <div className="container navy-grid">
+          <div className="navy-copy">
+            <div className="eyebrow">
+              <span className="eyebrow-rule" aria-hidden="true" />
+              <span className="label-sm">SAGANTAA ADDAA · SERIES</span>
+            </div>
+            <h2 className="display-lg">Imala Gootaa</h2>
+            <p className="body-lg">
+              Sagantaa seenaa goototaa, hayyootaa fi namoota dhiibbaa gaarii hawaasa keessatti uumanii dhaloota har&apos;aa fi boruuf galmee seenaa ta&apos;u qopheessu.
+            </p>
+            <div style={{ paddingTop: 8 }}>
+              <Link href="/imala-gootaa" className="btn-primary">
+                <span>Sagantaawwan Ilaali</span>
+                <span className="material-symbols-outlined" style={{ fontSize: 18 }} aria-hidden="true">
+                  arrow_forward
+                </span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="navy-media">
+            <Link href="/episodes/dr-dhaabasaa-moosisaa" className="navy-card" style={{ display: 'block' }}>
+              <div className="episode-thumb aspect-4-3">
+                <img src="/images/dr-dhaabasaa-moosisaa.png" alt="Dr. Dhaabasaa Moosisaa — Imala Gootaa" />
+                <span className="duration-badge mono-sm">48:20</span>
+              </div>
+              <div className="episode-body">
+                <span className="label-sm">Imala Gootaa · Sambata Xiqqaa</span>
+                <h3 className="title-lg">Dr. Dhaabasaa Moosisaa</h3>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* E. About the Host */}
+      <section className="section-block section-block-low">
+        <div className="container host-grid">
+          <div className="host-media">
+            <figure className="host-portrait-frame">
+              <div className="host-portrait-wrap">
+                <img src="/images/margaa-angaasuu.png" alt="Margaa Angaasuu — Host & Journalist" />
+              </div>
+              <figcaption className="studio-figure-caption">
+                <span className="mono-sm" style={{ color: 'var(--primary)' }}>MARGAA ANGAASUU</span>
+                <span className="mono-sm" style={{ color: 'var(--muted)' }}>HOST</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div className="host-copy">
+            <div className="eyebrow">
+              <span className="eyebrow-rule" aria-hidden="true" />
+              <span className="label-sm">QOPHEESSAA FI DHIYEESSAA</span>
+            </div>
+            <h2 className="display-lg">Margaa Angaasuu</h2>
+            <p className="body-lg">
+              Gaazexeessaa, uumaa qabiyyee dijitaalaa fi qopheessaa sagantaa Margaa Show kan seenaa namaa, aadaa fi dhimmoota hawaasummaa marii bilchaataadhaan dhiyeessu.
+            </p>
+            <div style={{ paddingTop: 8 }}>
+              <Link href="/about" className="text-link-gold">
+                <span>Waa&apos;ee Margaa Angaasuu Dabalata Dubbisi</span>
+                <span className="material-symbols-outlined" style={{ fontSize: 18 }} aria-hidden="true">
+                  arrow_forward
+                </span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* F. Social Channels */}
+      <section id="social" className="section-block">
+        <div className="container">
+          <div className="eyebrow" style={{ marginBottom: 24 }}>
+            <span className="eyebrow-rule" aria-hidden="true" />
+            <span className="label-sm">OFFICIAL CHANNELS</span>
+          </div>
+
+          <div className="channels-grid">
+            <article className="channel-card">
+              <div className="channel-card-head">
+                <span className="label-sm">YouTube Channel</span>
+                <h3 className="headline-md">Margaa Show Official</h3>
+              </div>
+              <p className="body-md">
+                Long-form interviews, documentary conversations, and full Imala Gootaa episodes.
+              </p>
+              <a
+                href="https://www.youtube.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link-gold"
+              >
+                <span>Subscribe on YouTube</span>
+                <span className="material-symbols-outlined" style={{ fontSize: 18 }} aria-hidden="true">
+                  arrow_forward
+                </span>
+              </a>
+            </article>
+
+            <article className="channel-card">
+              <div className="channel-card-head">
+                <span className="label-sm">Facebook Page</span>
+                <h3 className="headline-md">Margaa Show Community</h3>
+              </div>
+              <p className="body-md">
+                Broadcast schedules, episode announcements, and audience conversations in Afaan Oromoo.
+              </p>
+              <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link-gold"
+              >
+                <span>Follow on Facebook</span>
+                <span className="material-symbols-outlined" style={{ fontSize: 18 }} aria-hidden="true">
+                  arrow_forward
+                </span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </Site>
+  );
+}
