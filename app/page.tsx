@@ -11,11 +11,14 @@ export default function Home() {
       {/* A. Full-Bleed Editorial Hero Section (Stitch Homepage Parity) */}
       <section className="hero-banner">
         <div className="hero-banner-media" aria-hidden="true">
-          <img
-            src="/images/hero-margaa-full.jpg"
-            alt=""
-            className="hero-banner-img"
-          />
+          <picture className="hero-banner-picture">
+            <source media="(max-width: 980px)" srcSet="/images/hero-margaa.jpg" />
+            <img
+              src="/images/hero-margaa-full.jpg"
+              alt=""
+              className="hero-banner-img"
+            />
+          </picture>
           <div className="hero-banner-scrim" />
         </div>
 
@@ -48,7 +51,7 @@ export default function Home() {
               </Link>
 
               <a
-                href="https://www.youtube.com/"
+                href="https://www.youtube.com/@margaaangaasuuofficial"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hero-yt-link"

@@ -529,6 +529,10 @@ button:focus-visible {
   z-index: 0;
 }
 
+.hero-banner-picture {
+  display: contents;
+}
+
 .hero-banner-img {
   position: absolute;
   inset: 0;
@@ -536,7 +540,7 @@ button:focus-visible {
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  filter: brightness(0.9);
+  filter: brightness(0.84);
 }
 
 .hero-banner-scrim {
@@ -544,9 +548,9 @@ button:focus-visible {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(3, 17, 34, 0.38) 0%,
-    rgba(3, 17, 34, 0.18) 32%,
-    rgba(3, 17, 34, 0) 52%
+    rgba(3, 17, 34, 0.22) 0%,
+    rgba(3, 17, 34, 0.08) 28%,
+    rgba(3, 17, 34, 0) 45%
   );
 }
 
@@ -1531,7 +1535,8 @@ button:focus-visible {
     width: 100%;
     min-width: 0;
     height: 100%;
-    object-position: center 15%;
+    object-position: center 12%;
+    filter: brightness(0.86);
     -webkit-mask-image: none;
     mask-image: none;
   }
@@ -1539,8 +1544,7 @@ button:focus-visible {
   .hero-banner-scrim {
     background: linear-gradient(
       180deg,
-      rgba(3, 17, 34, 0.08) 0%,
-      rgba(3, 17, 34, 0.25) 55%,
+      rgba(4, 19, 38, 0) 76%,
       #041326 100%
     );
   }
